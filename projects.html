@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Projects - Orion Galaxy</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="projectsStyle.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+    />
+  </head>
+  <body class="">
+    <header>
+      <div class="header-container">
+        <a href="" class="logo">
+          <img src="./images/logo.jpeg" alt="PSY Maison Works Logo" />
+        </a>
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="aboutPage.html">ABOUT US</a></li>
+            <li><a href="projects.html" class="active">PROJECTS</a></li>
+            <li><a href="ContactUs.html">CONTACT US</a></li>
+            <!-- <li><a href="#">GALLERY</a></li> -->
+            <li><a href="blog.html">BLOG</a></li>
+          </ul>
+        </nav>
+        <button class="hamburger" id="hamburger-menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="project-section">
+        <div class="project-container">
+          <!-- Left Column: Image Slider -->
+          <div class="project-slideshow fade-in">
+            <div
+              class="project-slide active"
+              style="background-image: url('images/projectimg1.jpeg')"
+            ></div>
+            <div
+              class="project-slide"
+              style="background-image: url('images/projectimg2.jpeg')"
+            ></div>
+            <!-- <div class="project-slide" style="background-image: url('images/projectimg3.jpeg');"></div>
+                    <div class="project-slide" style="background-image: url('images/projectimg4.jpeg');"></div> -->
+            <div
+              class="project-slide"
+              style="background-image: url('images/projectimg5.jpeg')"
+            ></div>
+            <div
+              class="project-slide"
+              style="background-image: url('images/projectimg6.jpeg')"
+            ></div>
+
+            <button class="slide-nav prev">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slide-nav next">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="slide-dots"></div>
+          </div>
+
+          <!-- Right Column: Project Content -->
+          <div class="project-content fade-in">
+            <h1>Orion Galaxy</h1>
+            <a
+              href="https://www.google.com/maps/place/ORION+GALAXY+SEC-68+GURGAON/@28.3826946,77.048907,729m/data=!3m1!1e3!4m6!3m5!1s0x390d230e3cf493dd:0x57a778730a244b45!8m2!3d28.3834301!4d77.0487629!16s%2Fg%2F11g0g_j1g_!5m1!1e1?entry=ttu&g_ep=EgoyMDI1MDcxMy4wIKXMDSoASAFQAw%3D%3D"
+              class="map"
+              target="_blank"
+            >
+              <p class="project-location">
+                <i class="fas fa-map-marker-alt"></i> Sector 68, Gurugram
+              </p>
+            </a>
+
+            <div class="project-description">
+              <p>
+                Orion Galaxy is a premium commercial and lifestyle hub
+                strategically located in Sector 68, Gurgaon. Once a delayed and
+                stuck project, it has now been successfully revived,
+                underwritten, and completed by PSY, a trusted name in real
+                estate redevelopment and project execution.
+              </p>
+
+              <div class="more-content" id="more-content-area">
+                <p>
+                  With a vision to breathe new life into incomplete assets, PSY
+                  took over Orion Galaxy and transformed it into a thriving
+                  space for businesses, startups, retail, and lifestyle
+                  ventures. The project now stands as a symbol of successful
+                  turnaround, timely delivery, and world-class infrastructure.
+                </p>
+                <p>
+                  Orion Galaxy features modern commercial spaces, retail
+                  outlets, and premium amenities — designed to meet the needs of
+                  today’s entrepreneurs and professionals. Located along the
+                  fast-developing Sohna Road corridor, it offers excellent
+                  connectivity, robust infrastructure, and a future-ready
+                  ecosystem for growth.
+                </p>
+              </div>
+
+              <!-- New Button Container for dynamic layout -->
+              <div class="button-container" id="button-container">
+                <button class="read-more-btn" id="read-more-btn">
+                  Read More <i class="fas fa-arrow-down"></i>
+                </button>
+                <a
+                  href="path/to/your/brochure.pdf"
+                  class="download-btn"
+                  id="download-btn"
+                  download
+                >
+                  Download Brochure <i class="fas fa-download"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-container">
+        <!-- Column 1: About Us -->
+        <div class="footer-column footer-about">
+          <h3>About Us</h3>
+          <p>
+            At PSY Maison Works, we believe in creating value where others see
+            challenges. We revive India's underutilized real estate into
+            vibrant, functional developments.
+          </p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Contact Us -->
+        <div class="footer-column footer-contact">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span
+                >18th floor M3M Broadway, Sector 71, Gurugram, Haryana
+                122101</span
+              >
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+911234567890">+91 123 456 7890</a>
+            </li>
+            <li>
+              <i class="fas fa-mobile-alt"></i>
+              <a href="tel:+919876543210">+91 987 654 3210</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:contact@psymaisonworks.com"
+                >contact@psymaisonworks.com</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Latest Properties -->
+        <div class="footer-column footer-properties">
+          <h3>Latest Projects</h3>
+          <ul>
+            <li>
+              <a href="#">
+                <!-- Make sure these image paths are correct -->
+                <img src="images/projectimg1.jpeg" alt="Modern Villa" />
+                <div>
+                  <span class="property-title">ORION GALAXY</span>
+                  <!-- <span class="property-price">$ 2,78,000</span> -->
+                </div>
+              </a>
+            </li>
+           
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 PSY Maison Works. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <a href="#" class="settings-button" id="settingsBtn" title="Toggle Theme"
+      ><i class="fas fa-moon"></i
+    ></a>
+    <a href="#" class="scroll-to-top" id="scrollToTopBtn"
+      ><i class="fas fa-arrow-up"></i
+    ></a>
+
+    <script src="script.js"></script>
+    <script src="projectsScript.js"></script>
+  </body>
+</html>

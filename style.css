@@ -1,0 +1,1085 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* --- NEW: CSS Variables for Theming --- */
+/* --- NEW: CSS Variables for Theming --- */
+:root {
+    /* Light Theme (Default) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #e9e6e6; /* --- UPDATED --- New global background color */
+    --text-primary: #333;
+    --text-secondary: #110e0e;
+    --header-shadow: rgba(0, 0, 0, 0.1);
+    --accent-orange: #e79106;
+    --accent-red: #e74c3c;
+    --hamburger-color: #333;
+}
+
+body.dark-mode {
+    /* Dark Theme */
+    --bg-primary: #0c0a0a;
+    --bg-secondary: #1E1E1E;
+    --text-primary: #f8f6f6;
+    --text-secondary: #ffffff;
+    --header-shadow: rgba(255, 255, 255, 0.08);
+    --hamburger-color: #e0e0e0;
+}
+
+
+--- Basic Setup & Resets ---
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* background-color: #f4f4f4;
+    color: #333; */
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Header --- */
+header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-primary);
+    box-shadow: 0 2px 10px var(--header-shadow);
+    z-index: 1000;
+    padding: 0 2rem;
+    transition: background-color 0.3s;  
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height:60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo */
+ /* Main Logo Container */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 10px;
+}
+
+/* Image Styling */
+.logo img {
+  height: 50px;
+  width: auto;
+  display: block;
+  /* border-radius: 10px; */
+  object-fit: cover;
+}
+
+/* Text beside logo */
+.logo-text span {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color:  var(--text-primary); /* Change based on background */
+  letter-spacing: 1px;
+  font-family: 'Poppins', sans-serif;
+}
+    
+.logo-text small {
+    display: block;
+    font-size: 0.6rem;
+    color: #999;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Main Navigation */
+.main-nav ul {
+    display: flex;
+    gap: 2.5rem;
+}
+.main-nav a {
+    font-weight: 600;
+    font-size: 0.9rem;
+    /* color: #555; */
+     color: var(--text-secondary); /* USING VARIABLE */
+    transition: color 0.3s ease;
+}
+.main-nav a:hover, .main-nav a.active {
+    /* color: #f39c12; */
+      color: var(--accent-orange); /* USING VARIABLE */
+}
+
+/* Header Contact */
+.header-contact {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-weight: 600;
+}
+.header-contact .fa-phone {
+    /* color: #e74c3c; */
+     color: var(--accent-red); /* USING VARIABLE */
+
+}
+.user-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    background-color: var(--accent-red);
+    color: #fff;
+    border-radius: 50%;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    /* color: #333; */
+    color: var(--hamburger-color);
+}
+
+/* --- Hero Section --- */
+/* --- Hero Section with Slideshow --- */
+.hero {
+    position: relative;
+    height: calc(100vh - 90px); /* Full height minus header */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Align text to the left */
+    color: #fff;
+    padding: 0 5%;
+    overflow: hidden; /* This is crucial to hide slides that are off-screen */
+}
+
+/* NEW: Slideshow Styles */
+.slideshow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    /* This transition animates the 'left' property for the slide effect */
+    transition: left 1s ease-in-out;
+    /* All slides start off-screen to the right by default */
+    left: 100%;
+}
+
+.slide.slide-active {
+    /* The active slide is positioned in the viewport */
+    left: 0;
+}
+
+.slide.slide-prev {
+    /* The previous slide moves off-screen to the left */
+    left: -100%;
+}
+
+
+.hero {
+    position: relative;
+    height: calc(100vh - 60px); /* Full viewport height minus header height */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: #fff;
+    padding: 0 8%;
+    overflow: hidden; /* This is crucial for the slideshow */
+}
+
+.slideshow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease-in-out; /* Use a fade transition */
+}
+
+.slide.slide-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient from left to right to make text readable */
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 550px;
+    color: #e0e0e0;
+}
+
+.hero-cta-btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color:  #30363c;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.hero-cta-btn:hover {
+    background-color: #685f50;
+    transform: translateY(-3px);
+}
+/* --- Floating Action Buttons --- */
+/* --- Floating Action Buttons (Corrected & Combined) --- */
+
+/* This combined rule styles the SHARED properties of BOTH buttons */
+.settings-button, .scroll-to-top {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    display: flex;           /* Centers content horizontally */
+    justify-content: center; /* Centers content horizontally */
+    align-items: center;     /* Centers content vertically */
+    color: #fff;             /* Makes the icon WHITE */
+    font-size: 1.2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 500;
+}
+
+.settings-button:hover, .scroll-to-top:hover {
+    transform: scale(1.1);
+}
+
+/* This rule handles the UNIQUE styles for the settings button */
+/* --- Floating Action Buttons (FINAL CORRECTED VERSION) --- */
+
+/* This combined rule styles SHARED properties for BOTH buttons */
+.settings-button, .scroll-to-top {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease-in-out; /* Transition all properties */
+    z-index: 500;
+}
+
+.settings-button:hover, .scroll-to-top:hover {
+    transform: scale(1.1);
+}
+
+/* Styles UNIQUE to the settings button */
+.settings-button {
+    background-color: var(--accent-orange);
+    top: 150px;
+    right: 0;
+    border-radius: 50% 0 0 50%;
+    padding-right: 10px;
+}
+
+/* Styles UNIQUE to the scroll-to-top button */
+.scroll-to-top {
+    background-color: var(--accent-red);
+    bottom: 30px;
+    right: 30px;
+    border-radius: 50%;
+    /* It starts completely hidden */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+/* The style that makes it APPEAR, triggered by the JS */
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* For the spinning gear icon (if you use it) */
+.fa-spin {
+    animation: fa-spin 4s infinite linear;
+}
+
+/* --- Dummy Content Section --- */
+.content-section {
+    padding: 100px 5%;
+    text-align: center;
+    /* background-color: #fff; */
+     background-color: var(--bg-primary); 
+}
+.content-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+      color: var(--text-secondary); 
+}
+.content-section p{
+     color: var(--text-secondary); 
+}
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .header-container {
+        padding: 0 1rem;
+    }
+    
+    .main-nav {
+        /* CHANGED: Make it a fixed, full-screen overlay */
+        position: fixed;
+        top: 70px; /* Start below the header */
+        left: 190px;
+        width: 50%;
+        height: calc(60vh - 90px); /* Fill the rest of the screen height */
+        
+        /* NEW: Dark background color from the image */
+        background-color: #fffefe; 
+        
+        /* Initial state for animation (hidden and moved up) */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-100%); /* Start completely above the screen */
+        
+        /* Smooth animation for dropdown effect */
+        transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    }
+
+    .main-nav.mobile-active {
+        /* Active state (visible and in position) */
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    
+    .main-nav ul {
+        /* NEW: Center the links vertically */
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem; /* Add space between links */
+        padding: 0;
+    }
+    
+    .main-nav li {
+        text-align: center;
+        padding: 0;
+        border-bottom: none; /* Remove the bottom border */
+    }
+
+    /* NEW: Style the links for the dark background */
+    .main-nav li a {
+        color: rgb(14, 12, 12);
+        font-size: 1.2rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+   
+
+
+    /* These rules remain the same */
+    .header-contact { display: none; }
+    .hamburger { display: block; }
+    .hero-content h1 { font-size: 2.5rem; }
+}
+
+/* ====================================================== */
+/*        START: GLOBAL FOOTER STYLES (COMPACT)           */
+/* ====================================================== */
+
+.site-footer {
+    background-color: #2c3e50;
+    color: #bdc3c7;
+    padding: 45px 0 0 0; /* --- DECREASED --- Minimal top padding */
+    font-size: 14px; /* Reverted to 15px to fit better in a smaller space */
+    line-height: 1.6;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.footer-column h3 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px; /* --- DECREASED --- Tighter margin below title */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Column 1: About */
+.footer-about p {
+    margin-bottom: 20px;
+}
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    color: #2c3e50;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.social-icons a:hover {
+    transform: translateY(-3px);
+    background-color: #ecf0f1;
+}
+
+
+
+
+
+
+/* ====================================================== */
+/*                NEW: HOMEPAGE SECTIONS                  */
+/* ====================================================== */
+
+/* --- General Section Styling --- */
+.home-section {
+    padding: 100px 20px;
+}
+.home-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+    color: var(--text-secondary);
+}
+.pill-heading {
+    display: inline-block;
+    padding: 6px 18px;
+    background-color: #e7f3ff;
+    color: #007bff;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* --- Reusable Buttons --- */
+.btn-primary {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background-color: var(--accent-orange);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.3s, background-color 0.3s;
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    background-color: #d38105;
+}
+
+/* --- About Us Teaser --- */
+.about-teaser {
+    background-color: var(--bg-primary);
+}
+.about-teaser-text h2 {
+    font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--text-secondary);
+}
+.about-teaser-text p {
+    line-height: 1.8; color: var(--text-primary);
+}
+.about-teaser-image img {
+    width: 100%; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* --- Featured Project Section --- */
+.featured-project {
+    background-color: var(--bg-secondary);
+}
+.project-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--bg-primary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+.project-card-image img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+.project-card-content {
+    padding: 50px;
+}
+.project-card-content h2 { font-size: 2.5rem; margin-bottom: 10px; color: var(--text-secondary); }
+.project-card-content .project-location { color: var(--text-primary); margin-bottom: 20px; }
+.project-card-content .project-location i { margin-right: 8px; }
+.project-card-content p { color: var(--text-primary); margin-bottom: 25px; line-height: 1.7; }
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--accent-orange);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.3s, background-color 0.3s;
+}
+.btn-secondary:hover { transform: translateY(-3px); background-color: #3e5670; }
+
+/* --- Features Section --- */
+.features-section { background-color: var(--bg-primary); }
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.feature-card {
+    padding: 30px; text-align: center; border: 1px solid #e0e0e0;
+    border-radius: 12px; transition: transform 0.3s, box-shadow 0.3s;
+}
+.feature-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+.feature-card i { font-size: 2.5rem; color: var(--accent-orange); margin-bottom: 15px; }
+.feature-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text-secondary); }
+.feature-card p { line-height: 1.6; color: var(--text-primary); }
+
+/* --- Location Teaser --- */
+/* --- NEW: Animated Location Image Stack --- */
+
+.location-image-stack {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Give the container a fixed height */
+    min-width: 300px;
+}
+
+.location-image-stack img {
+    position: absolute;
+    width: 80%; /* Images are slightly smaller than the container */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* Animation initial state */
+    opacity: 0;
+    transform: translateY(30px) rotate(calc(var(--i) * 3deg - 6deg));
+}
+
+/* Position each image in the stack */
+.location-image-stack img:nth-child(1) { top: 0; left: 0; }
+.location-image-stack img:nth-child(2) { top: 10%; left: 15%; }
+.location-image-stack img:nth-child(3) { top: 20%; left: 5%; }
+.location-image-stack img:nth-child(4) { top: 30%; left: 20%; }
+.location-image-stack img:nth-child(5) { top: 40%; left: 10%; }
+
+/* --- Interactivity and Animation --- */
+
+/* This triggers the animation when the container becomes visible */
+.location-image-stack.visible img {
+    opacity: 1;
+    transform: translateY(0) rotate(calc(var(--i) * 3deg - 6deg));
+    /* Stagger the animation using the --i variable */
+    transition-delay: calc(var(--i) * 0.1s);
+}
+
+/* On hover, bring the specific image to the front and make it pop */
+.location-image-stack:hover img {
+    opacity: 0.5; /* Fade out other images */
+    transform: translateY(0) rotate(0) scale(0.95);
+}
+
+.location-image-stack img:hover {
+    opacity: 1; /* Bring hovered image to full opacity */
+    transform: translateY(-10px) rotate(0) scale(1.05); /* Make it pop */
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* --- Final CTA Section --- */
+.cta-section {
+    background-color: #2c3e50;
+    color: #fff;
+    text-align: center;
+}
+.cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+.cta-section p { max-width: 600px; margin: 0 auto 30px auto; opacity: 0.9; }
+.btn-cta {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: #fff;
+    color: #2c3e50;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.3s, background-color 0.3s;
+}
+.btn-cta:hover { transform: scale(1.05); }
+
+/* --- NEW: Testimonials Section --- */
+
+.testimonials-section {
+    background-color: var(--bg-primary);
+    position: relative;
+    overflow: hidden; /* To hide decorative elements' overflow */
+}
+
+/* Optional: Add the faint decorative shapes from the image */
+.testimonials-section::before,
+.testimonials-section::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(0, 123, 255, 0.05);
+    z-index: 0; 
+}
+.testimonials-section::before {
+    width: 200px; height: 200px;
+    top: 50px; left: 50px;
+}
+.testimonials-section::after {
+    width: 300px; height: 300px;
+    bottom: -100px; right: -100px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+}
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #0056b3; /* Blue color from image */
+    margin-bottom: 1rem;
+}
+.section-header .section-subtitle {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-primary);
+    line-height: 1.7;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.testimonial-card {
+    background-color: #ffffff;
+    padding: 35px;
+    border: 1px solid #e9e9e9;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.07);
+}
+
+.testimonial-card .stars {
+    color: #ffc107; /* Gold color for stars */
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.testimonial-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #0056b3; /* Blue color for title */
+    margin-bottom: 15px;
+}
+
+.testimonial-card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    flex-grow: 1; /* Pushes the author to the bottom */
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.author img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.author .author-name {
+    font-weight: 600;
+    color: var(--text-secondary);
+    display: block;
+}
+
+.author .author-title {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* --- Dark Mode for Testimonials --- */
+body.dark-mode .testimonials-section {
+    background-color: var(--bg-primary);
+}
+body.dark-mode .testimonial-card {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+body.dark-mode .testimonial-card p {
+    color: #ccc;
+}
+body.dark-mode .author {
+    border-top-color: #333;
+}
+body.dark-mode .author .author-title {
+    color: #aaa;
+}
+
+
+
+/* --- Our Vision Section --- */
+.our-vision {
+  padding: 80px 0;
+  background-color: #fff; /* Or use #f9f9f9 for a subtle contrast */
+}
+
+.our-vision .home-grid {
+  align-items: center;
+  gap: 40px; /* Creates space between image and text */
+}
+
+.vision-image {
+  flex: 1;
+  min-width: 40%;
+}
+
+.vision-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.vision-image img:hover {
+  transform: scale(1.05); /* Interactive zoom on hover */
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+}
+
+.vision-content {
+  flex: 1;
+}
+
+.vision-content h2 {
+  font-size: clamp(2rem, 5vw, 2.5rem); /* Responsive font size */
+  margin-bottom: 20px;
+}
+
+.vision-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 25px;
+}
+
+.vision-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.vision-list .fa-check {
+  margin-right: 15px;
+  color: var(--primary-color, #0d6efd); /* Uses your site's primary color */
+  margin-top: 5px;
+}
+
+/* --- Trusted By Logos --- */
+.trusted-by {
+  margin-top: 80px;
+  text-align: center;
+}
+
+.trusted-by-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #6c757d; /* A neutral, professional color */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 30px;
+}
+
+.company-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.company-logos a {
+  display: inline-block;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.company-logos a:hover {
+  opacity: 1;
+  transform: translateY(-5px); /* Interactive lift on hover */
+}
+
+.company-logos img {
+  height: 40px; /* Adjust height as needed */
+  max-width: 140px;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.company-logos a:hover img {
+  filter: grayscale(0%);
+}
+
+/* Responsive adjustment for grid on smaller screens */
+@media (max-width: 992px) {
+  .our-vision .home-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Responsive for Homepage Sections --- */
+@media (max-width: 992px) {
+    .home-grid { grid-template-columns: 1fr; }
+    .about-teaser-image { order: -1; } /* Puts image on top */
+    .project-card { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .home-section { padding: 60px 20px; }
+    .section-title, .project-card-content h2, .cta-section h2 { font-size: 2rem; }
+    .about-teaser-text h2, .location-teaser-text h2 { font-size: 1.8rem; }
+    
+}
+
+/* --- Dark Mode for Homepage Sections --- */
+body.dark-mode .pill-heading { background-color: #253443; color: #00aeff; }
+body.dark-mode .about-teaser, body.dark-mode .features-section { background-color: var(--bg-primary); }
+body.dark-mode .featured-project, body.dark-mode .location-teaser { background-color: var(--bg-secondary); }
+body.dark-mode .project-card { background-color: #2a2a2a; }
+body.dark-mode .feature-card { border-color: #333; }
+
+
+
+
+
+/* Column 2: Contact */
+.footer-contact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 10px; /* --- DECREASED --- Minimal space between contact items */
+}
+.footer-contact i {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-right: 15px;
+    margin-top: 4px;
+    width: 20px;
+}
+.footer-contact a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+.footer-contact a:hover {
+    color: #ffffff;
+}
+
+/* Column 3: Properties */
+.footer-properties ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-properties li {
+    margin-bottom: 10px; /* --- DECREASED --- Minimal space between properties */
+}
+.footer-properties a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: inherit;
+    padding: 5px; /* --- DECREASED --- Tighter padding around each property item */
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+.footer-properties a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.footer-properties img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.footer-properties .property-title {
+    display: block;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.footer-properties .property-price {
+    color: #3498db;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+    text-align: center;
+    padding: 20px 20px;
+    margin-top: 35px; /* --- DECREASED --- Minimal space above the bottom bar */
+    border-top: 1px solid #34495e;
+    color: #7f8c8d;
+}
+
+@media (max-width: 480px) {
+    .hero { justify-content: center; text-align: center; }
+    .hero-overlay { background: rgba(0,0,0,0.5); }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+    .logo-text span { font-size: 1rem; }
+    
+}
+
+
+body.dark-mode .settings-button,
+body.dark-mode #settingsBtn {
+    background-color: #f39c12 !important; /* Force the orange color */
+}
+body.dark-mode .main-nav, 
+body.dark-mode .main-nav * {
+    background-color: #0c0a0a;
+    color: #ffffff;
+}
+
+body.dark-mode .main-nav a:hover{
+    color:  #f39c12 !important;
+}

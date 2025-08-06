@@ -1,0 +1,316 @@
+/* blog-layout.css - FINAL CORRECTED VERSION */
+
+/* --- General Page Styling --- */
+.blog-main-content {
+    padding: 60px 20px;
+    background-color: #f4f7f6; /* A neutral background to make cards pop */
+}
+
+body.dark-mode .blog-main-content {
+    background-color: #121212;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: var(--text-secondary);
+}
+
+/* --- Top Section (Featured & Recent) --- */
+.blog-top-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.featured-post-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #fff;
+    min-height: 450px;
+}
+
+.featured-post-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    z-index: 1;
+}
+
+.featured-post-overlay {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 20%, transparent 100%);
+    padding: 30px;
+}
+
+.featured-post-content h2 a {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.featured-post-content h2 a:hover {
+    text-decoration: underline;
+}
+
+.featured-post-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* 
+  ==================================================================
+  === THIS IS THE COMPLETE CSS FOR THE "RECENT POSTS" SECTION ===
+  ==================================================================
+*/
+
+/* 1. The Container for the List */
+.recent-posts-list {
+    display: flex;
+    flex-direction: column; /* Stacks the post items vertically */
+    gap: 20px;              /* The space between each post item */
+    
+    /* This gives the list a fixed height. It will not grow taller. */
+    max-height: 480px;      
+    
+    /* This adds a scrollbar ONLY if the content is taller than the max-height. */
+    overflow-y: auto;       
+    
+    /* This adds space on the right so the scrollbar doesn't overlap the content. */
+    padding-right: 10px; 
+}
+
+
+/* 2. The Styling for Each Individual Card in the List */
+.recent-post-item {
+    display: flex;         /* Puts the image and text content side-by-side */
+    align-items: center;   /* Vertically aligns the image and text */
+    gap: 15px;             /* Space between the image and the text */
+    background: var(--bg-primary);
+    border-radius: 12px;   /* Rounded corners for the card */
+    padding: 15px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    flex-shrink: 0;        /* Prevents items from shrinking */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recent-post-item:hover {
+    transform: translateY(-3px); /* Lifts the card slightly on hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+
+/* 3. Styling for the Content Inside Each Card */
+.recent-post-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px; /* Slightly rounded corners for the image */
+    object-fit: cover;  /* Prevents the image from being distorted */
+}
+
+.recent-post-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    margin: 0 0 10px 0;
+}
+
+.post-meta-small {
+    display: flex;
+    flex-wrap: wrap; /* Allows date and category to wrap on small screens */
+    gap: 5px 15px;   /* Vertical and horizontal gap */
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.post-meta-small i {
+    margin-right: 5px;
+}
+
+
+/* 4. (Optional) Styling for the Scrollbar */
+.recent-posts-list::-webkit-scrollbar {
+    width: 6px;
+}
+.recent-posts-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+.recent-posts-list::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 10px;
+}
+body.dark-mode .recent-posts-list::-webkit-scrollbar-thumb {
+    background-color: #444;
+}
+
+/* --- Filter and Search Section --- */
+.blog-filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+.search-form {
+    display: flex;
+}
+
+.search-form input {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px 0 0 6px;
+    font-size: 1rem;
+}
+
+.search-form button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #333;
+    color: #fff;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+}
+
+.filter-dropdown select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+
+/* ========================================================== */
+/*           === MAIN BLOG GRID - ROW-BASED LAYOUT ===        */
+/* ========================================================== */
+
+.blog-grid-section {
+    display: grid;
+    gap: 30px; /* The space between your cards */
+
+    /* This is the key rule for a responsive, wrapping row-based grid. */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+
+/* --- Styling for the Individual Blog Cards --- */
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.blog-card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Guarantees a consistent widescreen image shape */
+    object-fit: cover;
+}
+
+.blog-card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Makes sure the content area fills the card's height */
+}
+
+.blog-card-content h3 {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.9rem;
+    opacity: 1; /* Keep it fully visible inside cards */
+    color: #666;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.post-meta i {
+    margin-right: 8px;
+}
+
+.blog-card-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    margin-top: auto; /* Aligns the bottom of the text if cards have different title lengths */
+}
+
+/* --- Dark Mode Styles --- */
+body.dark-mode .recent-post-item,
+body.dark-mode .blog-filter-section,
+body.dark-mode .blog-card {
+    background: #1e1e1e;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+body.dark-mode .search-form input,
+body.dark-mode .filter-dropdown select {
+    background: #333;
+    color: #fff;
+    border-color: #555;
+}
+
+body.dark-mode .post-meta {
+    color: #888;
+}
+
+/* --- General Responsive Styles --- */
+@media(max-width: 992px) {
+    .blog-top-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 768px) {
+    .blog-filter-section {
+        flex-direction: column;
+        gap: 20px;
+        align-items: stretch;
+    }
+    .search-form {
+        width: 100%;
+    }
+    .search-form input {
+        width: 100%;
+    }
+}
